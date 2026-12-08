@@ -4,6 +4,9 @@ Terse record of what changed in each tagged version. Every version is tagged `v<
 
 Entries before 1.0.0 were the contract's §12, which grew to a third of the specification's text and had to be corrected by later releases when it misdescribed earlier ones. It is a changelog, not contract, so it lives here and stays terse.
 
+### 1.3.1 — 2026-12-08
+Registry (PATCH, on the 0.10.7 precedent): `sha2_` is registered to `c64-sha2`; no registered prefix is a prefix of it or the reverse. §8.4's "five repositories" becomes "every repository". No obligation changes; 0 adopters move. SPEC.md 5,611 → 5,616 words.
+
 ### 1.3.0 — 2026-10-17
 Normative (MINOR). Folds in the untagged 1.2.3 text; five obligations change (§5 footprint basis, §1 carve-out, §7, §6.1 member isolation, §8.1 import); §1/§5 TU isolation, §6.1 `<shortname>` and §6.5's list are corrected. SPEC.md 5,383 (v1.2.2) → 5,611 words.
 

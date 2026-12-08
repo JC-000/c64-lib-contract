@@ -1,6 +1,6 @@
 # C64 Library ABI Contract
 
-**Version:** 1.3.0 (2026-10-17)
+**Version:** 1.3.1 (2026-12-08)
 **Status:** Stable.
 
 **Referencing a version.** Every version is tagged `v<version>` in this repository, so a consumer or adopter can pin, diff or cite a specific revision rather than tracking `main`. A tag's `SPEC.md` states its own version on the line above — check it rather than assuming.
@@ -103,6 +103,7 @@ Every library that claims any ZP slots MUST publish them as `.exportzp`-ed equat
 | `polyval_` `pv_` | `c64-polyval` |
 | `cc20_` `poly_` `w32_` `ct_` `chacha_` `chacha20poly1305_` | `c64-ChaCha20-Poly1305` |
 | `mlkem_` | `c64-mlkem` |
+| `sha2_` | `c64-sha2` |
 
 **Same-named slots across two libraries are always a defect** unless the name is a §8.x canonical contract item. Deliberate cross-library sharing is expressed only through §8.x clauses, never through incidental name equality: three adopters independently converged on bare `zp_tmp1`/`zp_ptr1`, two shipped them, and the resulting duplicate-identifier error was the only thing preventing a measured 12-byte silent overlap between actively-used scratch. A rename of a published slot rides the §6.5 window with its suppression gate — an ungated bare alias preserves the collision for the window's whole duration.
 
@@ -420,7 +421,7 @@ LIB_SHARED_REU_MUL_BANKS_USED = (1 .shl LIB_SHARED_REU_MUL_BANK) | (1 .shl (LIB_
 
 ### 8.4 Precalc-table enumeration
 
-Every adopter emits one `LIB_PRECALC_TABLE` invocation per precalculated table it ships of 256 bytes or more that is REU-resident, read in a per-byte or per-row inner loop, or page-aligned for fetch alignment, so duplication across adopters is detectable mechanically rather than by reading five repositories; smaller or incidental tables are exempt. The macro emits `LIB_<X>_PRECALC_<name>_{SIZE,REGION,SHARED}` when the library argument is given, and additionally the unprefixed `LIB_PRECALC_<name>_*` triple unless `LIB_NO_BARE_EXPORTS` is defined; a blank library argument while `LIB_NO_BARE_EXPORTS` is defined is an assemble-time error, since the invocation would emit nothing.
+Every adopter emits one `LIB_PRECALC_TABLE` invocation per precalculated table it ships of 256 bytes or more that is REU-resident, read in a per-byte or per-row inner loop, or page-aligned for fetch alignment, so duplication across adopters is detectable mechanically rather than by reading every repository; smaller or incidental tables are exempt. The macro emits `LIB_<X>_PRECALC_<name>_{SIZE,REGION,SHARED}` when the library argument is given, and additionally the unprefixed `LIB_PRECALC_<name>_*` triple unless `LIB_NO_BARE_EXPORTS` is defined; a blank library argument while `LIB_NO_BARE_EXPORTS` is defined is an assemble-time error, since the invocation would emit nothing.
 
 **The macro's canonical source is [`precalc_table.inc`](precalc_table.inc) in this repository.** Adopters copy it verbatim — it carries its own `PRECALC_TABLE_INC_INCLUDED` guard so a consumer may include it once globally — and MUST NOT hand-edit their copy; a local change makes the cross-adopter audit compare things that are no longer the same macro. The region and sharing constants it defines:
 
